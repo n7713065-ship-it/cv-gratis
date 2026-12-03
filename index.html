@@ -346,9 +346,9 @@
       <li>✅ Haz todos los CV que quieras</li>
       <li>✅ Pago único, sin mensualidades</li>
     </ul>
-    <p style="font-size:13px;color:#64748b;text-align:left;margin-bottom:8px"><b>1.</b> Paga con tarjeta, transferencia u OXXO.<br><b>2.</b> Mándanos tu comprobante por WhatsApp.<br><b>3.</b> Te enviamos tu código para desbloquear.</p>
+    <p style="font-size:13px;color:#64748b;text-align:left;margin-bottom:8px"><b>1.</b> Paga con tarjeta, transferencia u OXXO.<br><b>2.</b> Mándanos tu comprobante por el chat de la página.<br><b>3.</b> Te enviamos tu código para desbloquear.</p>
     <button class="cta pro" onclick="pagar()">1. Pagar $49 con Mercado Pago</button>
-    <button class="cta" style="background:#25d366;margin-top:10px" onclick="comprobante()">2. Ya pagué, enviar comprobante 💬</button>
+    <button class="cta" style="background:#25d366;margin-top:10px" onclick="comprobante()">2. Ya pagué, enviar comprobante por chat 💬</button>
     <div class="codigo">
       <input id="cod" placeholder="¿Ya pagaste? Pon tu código" autocapitalize="characters">
       <button onclick="canjear()">OK</button>
@@ -587,10 +587,8 @@ function pagar(){
   if(LINK_PAGO) window.open(LINK_PAGO,'_blank');
   else $('#msg').textContent='Los pagos estarán disponibles muy pronto 🙌';
 }
-function comprobante(){
-  const t='Hola, ya pagué los Diseños Pro de CV ($49). Aquí está mi comprobante:';
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank');
-}
+function cerrarTodo(){ const m=document.getElementById('modal'); if(m) m.classList.remove('on'); }
+function comprobante(){ cerrarTodo(); abrirChat(); }
 async function canjear(){
   const v=$('#cod').value.trim().toUpperCase(); if(!v) return;
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
@@ -599,6 +597,16 @@ async function canjear(){
   else { $('#msg').style.color='#b91c1c'; $('#msg').textContent='Código incorrecto'; }
 }
 render();
+</script>
+<!--Chat en vivo (tawk.to)-->
+<script>
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;s1.src='https://embed.tawk.to/6b118f69522cca3cfb8190e4/default';
+s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);
+})();
+function abrirChat(){ if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();} else {alert('El chat se está cargando, intenta en unos segundos 🙌');} }
 </script>
 </body>
 </html>
