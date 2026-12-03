@@ -261,7 +261,9 @@
       <li>✅ Haz todos los CV que quieras</li>
       <li>✅ Pago único, sin mensualidades</li>
     </ul>
-    <button class="cta pro" onclick="pagar()">Pagar y desbloquear</button>
+    <p style="font-size:13px;color:#64748b;text-align:left;margin-bottom:8px"><b>1.</b> Paga con tarjeta, transferencia u OXXO.<br><b>2.</b> Mándanos tu comprobante por WhatsApp.<br><b>3.</b> Te enviamos tu código para desbloquear.</p>
+    <button class="cta pro" onclick="pagar()">1. Pagar $49 con Mercado Pago</button>
+    <button class="cta" style="background:#25d366;margin-top:10px" onclick="comprobante()">2. Ya pagué, enviar comprobante 💬</button>
     <div class="codigo">
       <input id="cod" placeholder="¿Ya pagaste? Pon tu código" autocapitalize="characters">
       <button onclick="canjear()">OK</button>
@@ -276,7 +278,8 @@
 <script>
 /* ======= CONFIGURACIÓN (cámbiala tú) ======= */
 const PRECIO = '$49 MXN';
-const LINK_PAGO = '';   // Aquí va tu link de Mercado Pago cuando lo tengas
+const LINK_PAGO = 'https://mpago.la/2ffpYnW';
+const WHATSAPP = '523340477224';
 const CODIGO_HASH = '9e10bc0bf0994da1931f82ae760e4199112dcc3db4a68b805818379bfa447e2d';
 /* ========================================== */
 
@@ -459,6 +462,10 @@ function cerrar(){ $('#modal').classList.remove('on'); $('#msg').textContent='';
 function pagar(){
   if(LINK_PAGO) window.open(LINK_PAGO,'_blank');
   else $('#msg').textContent='Los pagos estarán disponibles muy pronto 🙌';
+}
+function comprobante(){
+  const t='Hola, ya pagué los Diseños Pro de CV ($49). Aquí está mi comprobante:';
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank');
 }
 async function canjear(){
   const v=$('#cod').value.trim().toUpperCase(); if(!v) return;
